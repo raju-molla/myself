@@ -1,8 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Eye } from "lucide-react";
-import Navbar from "../navbar/page";
 import connectMongoDb from "@/libs/mongodb";
 import Blog from "@/models/blog";
+
+export const metadata: Metadata = {
+  title: "Blog: AI Safety, Cybersecurity and Research",
+  description:
+    "Articles by Raju Molla on AI safety, agentic AI, cybersecurity research and software engineering.",
+  alternates: { canonical: "/east/blog" },
+  openGraph: {
+    type: "website",
+    title: "Blog: AI Safety, Cybersecurity and Research",
+    description:
+      "Articles by Raju Molla on AI safety, agentic AI, cybersecurity research and software engineering.",
+    url: "/east/blog",
+    siteName: "Raju Molla",
+  },
+};
 
 export const dynamic = "force-dynamic";
 
@@ -14,14 +29,13 @@ export default async function BlogListPage() {
 
   return (
     <>
-      <Navbar />
       <main className="min-h-screen pt-32 pb-24" style={{ background: "var(--bg)" }}>
         <div className="max-w-4xl mx-auto px-6 sm:px-8">
           <h1 className="font-display text-4xl font-semibold" style={{ color: "var(--text)" }}>
             Blog
           </h1>
           <p className="mt-3" style={{ color: "var(--text-muted)" }}>
-            Write-ups on cybersecurity research, AI, and software engineering.
+            Write-ups on AI safety, cybersecurity research, and software engineering.
           </p>
 
           <div className="mt-12 space-y-6">

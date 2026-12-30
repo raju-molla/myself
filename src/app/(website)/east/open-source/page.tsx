@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Star, ExternalLink, Github } from "lucide-react";
-import Navbar from "../navbar/page";
 import connectMongoDb from "@/libs/mongodb";
 import OpenSource from "@/models/openSource";
+
+export const metadata: Metadata = {
+  title: "Open Source",
+  description:
+    "Open source projects and research resources by Raju Molla, including ScholarlyNotes.",
+  alternates: { canonical: "/east/open-source" },
+};
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +21,6 @@ export default async function OpenSourceListPage() {
 
   return (
     <>
-      <Navbar />
       <main className="min-h-screen pt-32 pb-24" style={{ background: "var(--bg)" }}>
         <div className="max-w-5xl mx-auto px-6 sm:px-8">
           <h1 className="font-display text-4xl font-semibold" style={{ color: "var(--text)" }}>

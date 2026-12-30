@@ -1,5 +1,6 @@
 import CommentThread from "../../component/CommentThread";
 import sanitizeBlogContent from "@/libs/sanitizeBlogContent";
+import { SITE_URL, personSchema } from "@/libs/seo";
 
 type Blog = {
   _id: { toString(): string };
@@ -7,6 +8,7 @@ type Blog = {
   slug: string;
   content: string;
   excerpt?: string;
+  coverImage?: string;
   tags: string[];
   author: string;
   publishedAt?: Date;
@@ -17,20 +19,35 @@ type Blog = {
 
 export default function BlogArticle({ blog }: { blog: Blog }) {
   const publishedAt = blog.publishedAt || blog.createdAt;
-  const pageUrl = `https://www.rajumolla.com/east/blog/${blog.slug}`;
-  const structuredData = {
-    "@context": "https://schema.org",
+  const pageUrl = `${SITE_URL}/east/blog/${blog.slug}`;
+  const author =
+    blog.author === "Raju Molla"
+      ? personSchema
+      : { "@type": "Person", name: blog.author };
+  const articleData = {
     "@type": "BlogPosting",
     headline: blog.title,
     description: blog.excerpt,
     datePublished: publishedAt.toISOString(),
     dateModified: blog.updatedAt.toISOString(),
-    author: {
-      "@type": "Person",
-      name: blog.author,
-    },
+    image: new URL(blog.coverImage || `${pageUrl}/og`, pageUrl).href,
+    url: pageUrl,
+    inLanguage: "en",
+    author,
     mainEntityOfPage: pageUrl,
     keywords: blog.tags,
+  };
+  const breadcrumbData = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/east/blog` },
+      { "@type": "ListItem", position: 3, name: blog.title, item: pageUrl },
+    ],
+  };
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [articleData, breadcrumbData],
   };
 
   return (

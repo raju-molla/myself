@@ -24,7 +24,10 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.rajumolla.com"),
-  title: "Raju Molla — PhD Researcher in Computer Science",
+  title: {
+    default: "Raju Molla — PhD Researcher in Computer Science",
+    template: "%s | Raju Molla",
+  },
   description:
     "Raju Molla is a PhD researcher at Keele University and creator of ScholarlyNotes, a free-to-start research workspace for discovering papers, organizing sources, citations, and research notes.",
   keywords: [
@@ -33,6 +36,8 @@ export const metadata: Metadata = {
     "Keele University",
     "ScholarlyNotes",
     "free research workspace",
+    "AI Safety",
+    "Agentic AI",
     "Cybersecurity Researcher",
     "Intrusion Detection System",
     "Explainable AI",

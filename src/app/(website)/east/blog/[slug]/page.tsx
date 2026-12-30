@@ -38,10 +38,11 @@ export async function generateMetadata({
   const blog = await findPublishedBlog(slug);
 
   if (!blog) {
-    return { title: "Blog post not found | Raju Molla" };
+    return { title: "Blog post not found" };
   }
 
   const url = `https://www.rajumolla.com/east/blog/${blog.slug}`;
+  const image = blog.coverImage || `${url}/og`;
   return {
     title: blog.title,
     description: blog.excerpt || blog.title,
@@ -57,13 +58,13 @@ export async function generateMetadata({
       modifiedTime: blog.updatedAt?.toISOString(),
       authors: [blog.author],
       tags: blog.tags,
-      images: blog.coverImage ? [blog.coverImage] : undefined,
+      images: [image],
     },
     twitter: {
-      card: blog.coverImage ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title: blog.title,
       description: blog.excerpt || blog.title,
-      images: blog.coverImage ? [blog.coverImage] : undefined,
+      images: [image],
     },
   };
 }

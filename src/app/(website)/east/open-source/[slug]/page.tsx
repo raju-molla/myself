@@ -40,7 +40,7 @@ export async function generateMetadata({
   const project = await findPublishedProject(slug);
 
   if (!project) {
-    return { title: "Project not found | Raju Molla" };
+    return { title: "Project not found" };
   }
 
   const url = `https://www.rajumolla.com/east/open-source/${project.slug}`;

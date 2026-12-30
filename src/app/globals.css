@@ -109,6 +109,30 @@ body {
   margin-block: 0 1em;
 }
 
+.article-content a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-content ul,
+.article-content ol {
+  margin-block: 0 1em;
+  padding-inline-start: 1.5em;
+}
+
+.article-content ul {
+  list-style: disc;
+}
+
+.article-content ol {
+  list-style: decimal;
+}
+
+.article-content li {
+  margin-block: 0.4em;
+}
+
 .font-display {
   font-family: var(--font-display), ui-serif, Georgia, serif;
 }
